@@ -154,6 +154,23 @@ export const changelog: ChangelogEntry[] = [
       "https://www.soumu.go.jp/menu_news/s-news/01zeimu02_02000476.html",
     ],
   },
+  {
+    seq: 10,
+    releasedAt: "2026-12-02",
+    dataVersion: "2026.12",
+    areaIds: ["nozawaonsen"],
+    type: "corrected",
+    summary: {
+      en: "Nozawaonsen: total tax corrected. The village's 3.5% (5% from 2029-06-01) already includes the Nagano prefectural portion (village tax = rate minus the prefectural 100 yen, 150 from 2029-06-01), so a 10,000-yen room-only stay is 350 yen in total, not 450 (and 500, not 650, from 2029-06-01). The separate prefectural rule is removed and the village rate is the whole tax. The base is now rounded down to the nearest 100 yen (12,765 yen -> 12,700 -> 444 yen). Threshold (under 6,000 yen exempt) and dates unchanged.",
+      ja: "野沢温泉村：税額を訂正。村の3.5％（2029年6月1日以降5％）は長野県の宿泊税分を含む（村税＝税率による額－県税100円、2029年6月1日以降150円の県税内包型）ため、素泊まり1万円の税額は合計450円ではなく350円（2029年6月1日以降は650円ではなく500円）。県税の別ルールを削除し、村の税率を税額の全体とした。課税標準の100円未満切捨てを追加（12,765円→12,700円→444円）。免税点（6,000円未満）と施行日は変更なし。",
+    },
+    effectiveFrom: null,
+    sources: [
+      "https://www.vill.nozawaonsen.nagano.jp/www/contents/1775610153653/index.html",
+      "https://www.vill.nozawaonsen.nagano.jp/www/contents/1753689793700/files/shiryo2-2.pdf",
+      "https://www.vill.nozawaonsen.nagano.jp/www/contents/1753689793700/files/2-4shiryou3.pdf",
+    ],
+  },
 ];
 
 /** Return entries with seq strictly greater than `sinceSeq`, ascending. */

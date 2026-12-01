@@ -306,7 +306,7 @@ Currently covers **50+ municipalities (67 areas)** across Japan:
 | `karuizawa` | Karuizawa / 軽井沢町 | Dual tax (Jun 2026~) / 二重課税（2026年6月〜） |
 | `achi` | Achi / 阿智村 | Dual tax (Jun 2026~) / 二重課税（2026年6月〜） |
 | `hakuba` | Hakuba / 白馬村 | Dual tax (Jun 2026~) / 二重課税（2026年6月〜） |
-| `nozawaonsen` | Nozawaonsen / 野沢温泉村 | Percentage + fixed (Jun 2026~) / 定率＋定額（2026年6月〜） |
+| `nozawaonsen` | Nozawaonsen / 野沢温泉村 | 3.5% incl. prefectural portion (Jun 2026~) / 定率3.5％・県税内包（2026年6月〜） |
 | `kumamoto` | Kumamoto / 熊本市 | Fixed (Jul 2026~) / 定額制（2026年7月〜） |
 | `miyazaki` | Miyazaki / 宮崎市 | Fixed (Jul 2026~) / 定額制（2026年7月〜） |
 | `morioka` | Morioka / 盛岡市 | Fixed (Oct 2026~) / 定額制（2026年10月〜） |
@@ -351,9 +351,9 @@ All tax rates are sourced from official municipal government websites. Each `Tax
 
 全税率データは各自治体の公式サイトを出典としています。各 `TaxArea` の `source` フィールドに公式ページへのリンクがあります。詳細は [src/data.ts](./src/data.ts) をご覧ください。
 
-Data is current as of **November 2026** (DATA_VERSION 2026.11, 2026-11-03). Contributions to keep rates up-to-date are welcome.
+Data is current as of **December 2026** (DATA_VERSION 2026.12, 2026-12-02). Contributions to keep rates up-to-date are welcome.
 
-データは **2026年11月時点**（DATA_VERSION 2026.11、2026年11月3日）の情報です。最新情報への更新PRを歓迎します。
+データは **2026年12月時点**（DATA_VERSION 2026.12、2026年12月2日）の情報です。最新情報への更新PRを歓迎します。
 
 ## Contributing / コントリビューション
 

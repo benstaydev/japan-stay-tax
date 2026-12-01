@@ -438,32 +438,44 @@ describe("calculateTax", () => {
       expect(calculateTax({ areaId: "hakuba", ratePerNight: 120000, date }).total).toBe(1900);
     });
 
-    it("Nozawaonsen: 3.5% + prefecture 100 introductory", () => {
+    // Nozawaonsen is 県税内包型: the village's 3.5% (5% from 2029-06-01) already
+    // contains the Nagano prefectural portion (village tax = rate minus the
+    // prefectural amount), so the guest pays the rate alone. Village examples:
+    // 6,000 x 3.5% = 210 (total paid 8,800 -> 9,010); 12,765 -> base 12,700
+    // (100円未満切捨) x 3.5% = 444.5 -> 444.
+    it("Nozawaonsen: 3.5% total with the prefectural 100 inside it", () => {
       const r = calculateTax({
         areaId: "nozawaonsen",
         ratePerNight: 10000,
         date: "2026-07-01",
       });
-      // 10,000 * 3.5% = 350 village + 100 prefecture
-      expect(r.total).toBe(450);
+      expect(r.total).toBe(350);
+      expect(r.breakdown).toHaveLength(1);
+    });
+
+    it("Nozawaonsen: the village's own worked examples", () => {
+      const date = "2026-07-01";
+      expect(calculateTax({ areaId: "nozawaonsen", ratePerNight: 6000, date }).total).toBe(210);
+      expect(calculateTax({ areaId: "nozawaonsen", ratePerNight: 12765, date }).total).toBe(444);
     });
 
     it("Nozawaonsen: exempt under 6,000 (percentage threshold)", () => {
       const r = calculateTax({
         areaId: "nozawaonsen",
-        ratePerNight: 5000,
+        ratePerNight: 5999,
         date: "2026-07-01",
       });
       expect(r.total).toBe(0);
     });
 
-    it("Nozawaonsen: 5% + prefecture 150 from June 2029", () => {
+    it("Nozawaonsen: 5% total from June 2029", () => {
       const r = calculateTax({
         areaId: "nozawaonsen",
         ratePerNight: 10000,
         date: "2029-07-01",
       });
-      expect(r.total).toBe(650);
+      expect(r.total).toBe(500);
+      expect(calculateTax({ areaId: "nozawaonsen", ratePerNight: 5999, date: "2029-07-01" }).total).toBe(0);
     });
   });
 
