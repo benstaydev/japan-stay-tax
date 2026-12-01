@@ -1585,6 +1585,26 @@ export const taxAreas: TaxArea[] = [
     taxBase: "per_person",
     rules: [
       {
+        authority: { en: "Nagano Prefecture", ja: "長野県" },
+        effectiveFrom: "2026-06-01",
+        effectiveUntil: "2029-05-31",
+        type: "fixed",
+        tiers: [
+          { min: 0, max: 5999, amount: 0 },
+          { min: 6000, max: null, amount: 100 },
+        ],
+      },
+      {
+        authority: { en: "Nagano Prefecture", ja: "長野県" },
+        effectiveFrom: "2029-06-01",
+        effectiveUntil: null,
+        type: "fixed",
+        tiers: [
+          { min: 0, max: 5999, amount: 0 },
+          { min: 6000, max: null, amount: 150 },
+        ],
+      },
+      {
         authority: { en: "Nozawaonsen Village", ja: "野沢温泉村" },
         effectiveFrom: "2026-06-01",
         effectiveUntil: "2029-05-31",
@@ -1593,6 +1613,7 @@ export const taxAreas: TaxArea[] = [
         cap: null,
         threshold: 6000,
         baseRoundDownTo: 100,
+        deduction: 100,
       },
       {
         authority: { en: "Nozawaonsen Village", ja: "野沢温泉村" },
@@ -1603,11 +1624,12 @@ export const taxAreas: TaxArea[] = [
         cap: null,
         threshold: 6000,
         baseRoundDownTo: 100,
+        deduction: 150,
       },
     ],
     exemptions: ["school_trips"],
     notes:
-      "Guests pay 3.5% of the per-person room-only rate (5% from 2029-06-01), no cap; stays under 6,000 yen are exempt. The base is rounded down to the nearest 100 yen and the tax to the yen. The Nagano prefectural tax (100 yen, 150 from 2029-06-01) is included in that rate, not added to it: the village tax is the rate minus the prefectural amount (県税内包型, as the village's tax committee designed it), so it is modelled as a single village rule and the breakdown does not split out the prefectural share. Village example: 6,000 yen room-only = 210 yen tax in total.",
+      "Guests pay 3.5% of the per-person room-only rate (5% from 2029-06-01), no cap; stays under 6,000 yen are exempt. The base is rounded down to the nearest 100 yen and the tax to the yen. The Nagano prefectural tax (100 yen, 150 from 2029-06-01) is included in that rate, not added to it: the village tax is the rate minus the prefectural amount (県税内包型, as the village's tax committee designed it), so the village rule deducts the prefectural amount and the breakdown shows both shares (10,000 yen: prefecture 100 + village 250 = 350). Collectors file both shares together to the village. Village example: 6,000 yen room-only = 210 yen tax in total.",
     source:
       "https://www.vill.nozawaonsen.nagano.jp/www/contents/1775610153653/index.html",
   },

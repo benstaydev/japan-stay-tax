@@ -36,6 +36,13 @@ export interface TaxRule {
    * (e.g. 1000 for Okinawa's 1,000円未満切捨て).
    */
   baseRoundDownTo?: number;
+  /**
+   * For percentage-type taxes: a fixed amount in JPY subtracted from the
+   * rounded percentage amount (never below 0), applied before `cap`. Used where
+   * a municipal rate includes another authority's fixed tax, e.g. Nozawaonsen:
+   * village tax = 3.5% of the rate minus the prefectural 100 yen (県税内包型).
+   */
+  deduction?: number;
 }
 
 /** A geographic area where accommodation tax applies */

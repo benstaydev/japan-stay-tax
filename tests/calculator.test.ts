@@ -443,14 +443,17 @@ describe("calculateTax", () => {
     // prefectural amount), so the guest pays the rate alone. Village examples:
     // 6,000 x 3.5% = 210 (total paid 8,800 -> 9,010); 12,765 -> base 12,700
     // (100円未満切捨) x 3.5% = 444.5 -> 444.
-    it("Nozawaonsen: 3.5% total with the prefectural 100 inside it", () => {
+    it("Nozawaonsen: 3.5% total, split 100 prefecture + 250 village", () => {
       const r = calculateTax({
         areaId: "nozawaonsen",
         ratePerNight: 10000,
         date: "2026-07-01",
       });
       expect(r.total).toBe(350);
-      expect(r.breakdown).toHaveLength(1);
+      expect(r.breakdown.map((b) => [b.authority.ja, b.amount])).toEqual([
+        ["長野県", 100],
+        ["野沢温泉村", 250],
+      ]);
     });
 
     it("Nozawaonsen: the village's own worked examples", () => {
@@ -475,6 +478,7 @@ describe("calculateTax", () => {
         date: "2029-07-01",
       });
       expect(r.total).toBe(500);
+      expect(r.breakdown.map((b) => b.amount)).toEqual([150, 350]);
       expect(calculateTax({ areaId: "nozawaonsen", ratePerNight: 5999, date: "2029-07-01" }).total).toBe(0);
     });
   });
