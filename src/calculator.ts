@@ -58,7 +58,8 @@ function calculateRuleAmount(rule: TaxRule, ratePerNight: number): number {
     if (rule.baseRoundDownTo != null && rule.baseRoundDownTo > 0) {
       base = Math.floor(base / rule.baseRoundDownTo) * rule.baseRoundDownTo;
     }
-    const amount = Math.floor(base * (rule.rate ?? 0));
+    let amount = Math.floor(base * (rule.rate ?? 0));
+    if (rule.deduction != null) amount = Math.max(0, amount - rule.deduction);
     if (rule.cap != null) return Math.min(amount, rule.cap);
     return amount;
   }

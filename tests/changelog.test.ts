@@ -42,8 +42,8 @@ describe("seq 2 — tokyo 2027 revision (MIC consent 2026-06-30)", () => {
 });
 
 describe("DATA_VERSION", () => {
-  it("is bumped to 2026.11 for Oita's start date", () => {
-    expect(DATA_VERSION).toBe("2026.11");
+  it("is bumped to 2026.12 for the Nozawaonsen correction", () => {
+    expect(DATA_VERSION).toBe("2026.12");
   });
 });
 
@@ -82,5 +82,16 @@ describe("seq 4–6 — 2026-09-20 release", () => {
     expect(e!.type).toBe("corrected");
     expect(e!.supersedes).toBeUndefined();
     expect([...e!.areaIds].sort()).toEqual(["kutchan", "niseko"]);
+  });
+});
+
+describe("seq 10 — Nozawaonsen correction", () => {
+  it("seq 10 corrects nozawaonsen with the village's own sources", () => {
+    const e = changelog.find((c) => c.seq === 10);
+    expect(e).toBeTruthy();
+    expect(e!.type).toBe("corrected");
+    expect(e!.areaIds).toEqual(["nozawaonsen"]);
+    expect(e!.dataVersion).toBe("2026.12");
+    expect(e!.sources.some((s) => s.includes("vill.nozawaonsen.nagano.jp"))).toBe(true);
   });
 });
