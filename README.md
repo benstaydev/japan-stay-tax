@@ -334,16 +334,18 @@ Run `getAreaIds()` for the programmatic list. / `getAreaIds()` で全エリアID
 
 ### Not yet in the dataset / 未収録（施行日未確定・検討中）
 
-An area is added only once its ordinance is enacted **and** the Minister of Internal Affairs has consented with a fixed start date. As of **2026-11-03** the following are known but not yet included — check before relying on them:
+An area is added only once its ordinance is enacted **and** the Minister of Internal Affairs has consented with a fixed start date. As of **2026-12-03** the following are known but not yet included — check before relying on them:
 
-エリアは、条例が成立し **かつ** 総務大臣の同意により施行日が確定した時点で追加します。**2026年11月3日時点** で把握しているが未収録のもの：
+エリアは、条例が成立し **かつ** 総務大臣の同意により施行日が確定した時点で追加します。**2026年12月3日時点** で把握しているが未収録のもの：
 
 | Jurisdiction / 自治体 | Status / 状況 |
 |---|---|
 | 鎌倉市 Kamakura | Ordinance passed 2026-09-30 (議案第46号, majority): flat ¥300 per person per night as a 法定外目的税; start within two years of MIC consent, by city rule (city target: **Oct 2027**); awaiting MIC consent |
 | 箱根町 Hakone | Ordinance passed 2026-10-02: flat ¥350 as a 法定外普通税 (under-12s and school trips exempt); start within two years of MIC consent (press: **Apr 2028**); awaiting MIC consent |
+| 岡山市 Okayama City | Ordinance passed in the September 2026 session, which closed 2026-10-16 (甲第145号議案, 原案可決): flat ¥200 per person per night covering hotels, ryokan, 簡易宿所 and 民泊; no 免税点 and no 課税免除; start expected mid-FY2027; awaiting MIC consent |
 | 美瑛町 Biei | Ordinance passed 2025-06-20 but MIC consent stalled; date undecided |
-| Studying / 検討中 | 岡山市 (¥200, FY2027), 御殿場市 (FY2027), 名古屋市, 秋田市, 香川県, 千葉県, 静岡県, 伊勢市, 志摩市, 横浜市 and others — no ordinance yet |
+| Bills before December 2026 councils / 12月議会に条例案 | 千葉県 Chiba Pref. (議案第10号, ¥150, school trips and club activities exempt, target Sep 2028), with municipal top-ups 千葉市 and 鴨川市 (+¥150 = ¥300 total) and 南房総市 (+¥50 = ¥200 total; vote 12-18); 浦安市 Urayasu (¥50 reported); 志摩市 Shima (vote 12-22, target Apr 2028). None of these has passed yet |
+| Studying / 検討中 | 倉敷市 (¥200 from a ¥5,000 rate, target Oct 2027), 御殿場市, 宇都宮市, 秋田市, 大津市, 浜松市, 名古屋市, 香川県, 静岡県, 和歌山県, 伊勢市, 横浜市 and others. None has an ordinance yet |
 
 ## Data Sources / データソース
 
