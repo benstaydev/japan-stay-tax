@@ -645,9 +645,9 @@ describe("tokyo 2027-04-01 revision (3% rate, ¥13,000 threshold)", () => {
     expect(calculateTax({ areaId: "tokyo", ratePerNight: 10000, date: "2027-04-01" }).total).toBe(0);
   });
 
-  it("charges 3% of the nightly charge (floored, no cap) at and above the threshold", () => {
+  it("charges 3% of the nightly charge (base floored to 100 yen, no cap) at and above the threshold", () => {
     expect(calculateTax({ areaId: "tokyo", ratePerNight: 13000, date: "2027-04-01" }).total).toBe(390);
-    expect(calculateTax({ areaId: "tokyo", ratePerNight: 13333, date: "2027-04-01" }).total).toBe(399); // floor(399.99)
+    expect(calculateTax({ areaId: "tokyo", ratePerNight: 13333, date: "2027-04-01" }).total).toBe(399); // base 13,300 (百円未満切捨て) x 3%
     expect(calculateTax({ areaId: "tokyo", ratePerNight: 50000, date: "2027-04-01" }).total).toBe(1500); // no cap
   });
 
@@ -814,5 +814,105 @@ describe("2026-11 update — Oita Prefecture (start date fixed by 大分県規�
   it("records it in the changelog as seq 9, added, effective 2027-06-01", () => {
     const [e] = getChangelogSince(8);
     expect([e.seq, e.type, e.areaIds, e.effectiveFrom, e.dataVersion]).toEqual([9, "added", ["oita"], "2027-06-01", "2026.11"]);
+  });
+});
+
+describe("2026-12-26 correction — tax-base rounding in Tokyo, Kutchan and Yamagata City (seq 11)", () => {
+  // Each of the three rounds the charge DOWN before applying its 3%. The dataset left that
+  // out, so it overstated the tax (by at most 2 yen where the unit is 100 yen, 29 yen where
+  // it is 1,000 yen). Expected values below are the authorities' own worked examples.
+  const tax = (areaId: string, ratePerNight: number, date: string) =>
+    calculateTax({ areaId, ratePerNight, date }).total;
+
+  describe("Tokyo from 2027-04-01: 百円未満切捨て (ordinance art. 4(3))", () => {
+    // 宿泊税の手引 改正条例対応版（令和９年４月以降用）:
+    // https://www.tax.metro.tokyo.lg.jp/documents/d/tax/tebiki_03
+    const date = "2027-04-01";
+
+    it("matches the guide's worked examples", () => {
+      expect(tax("tokyo", 32550, date)).toBe(975); // 32,500 x 3% (was 976)
+      expect(tax("tokyo", 16275, date)).toBe(486); // 16,200 x 3%, per person (972 for two)
+      expect(tax("tokyo", 33333, date)).toBe(999); // 33,300 x 3%, per person (2,997 for three)
+      expect(tax("tokyo", 12850, date)).toBe(0); // under 13,000: exempt
+    });
+
+    it("applies the 13,000-yen threshold to the charge, then rounds the base", () => {
+      expect(tax("tokyo", 12999, date)).toBe(0);
+      expect(tax("tokyo", 13000, date)).toBe(390);
+      expect(tax("tokyo", 13050, date)).toBe(390); // base 13,000
+      expect(tax("tokyo", 13099, date)).toBe(390);
+      expect(tax("tokyo", 13100, date)).toBe(393);
+    });
+
+    it("leaves Tokyo before 2027-04-01 unchanged (fixed 100 / 200 yen tiers)", () => {
+      expect(tax("tokyo", 32550, "2027-03-31")).toBe(200);
+      expect(tax("tokyo", 12850, "2027-03-31")).toBe(100);
+      expect(tax("tokyo", 9999, "2027-03-31")).toBe(0);
+      expect(getArea("tokyo")!.rules.map((r) => r.baseRoundDownTo)).toEqual([undefined, 100]);
+    });
+  });
+
+  describe("Kutchan from 2026-04-01: 100円未満の端数は切り捨て (ordinance art. 6)", () => {
+    // https://www.town.kutchan.hokkaido.jp/file/contents/3108/35438/R8.4jyourei.pdf
+    // Examples: the town's 宿泊税徴収の手引 (令和8年4月1日改訂), 「A 宿泊料金」 table.
+    it("matches the town guide's worked examples", () => {
+      const date = "2026-11-01";
+      expect(tax("kutchan", 8364, date)).toBe(249); // 8,300 x 3% (was 250)
+      expect(tax("kutchan", 6636, date)).toBe(198); // 6,600 x 3% (was 199)
+      expect(tax("kutchan", 7727, date)).toBe(231); // 7,700 x 3%
+    });
+
+    it("rounds from the first day of the 3% rule and keeps round charges as they were", () => {
+      expect(tax("kutchan", 8364, "2026-04-01")).toBe(249);
+      expect(tax("kutchan", 30000, "2026-04-15")).toBe(900);
+      expect(tax("kutchan", 99, "2026-04-15")).toBe(0);
+    });
+
+    it("does not touch the 2% rule that ended 2026-03-31", () => {
+      // The current ordinance and guide do not say what applied before 2026-04-01,
+      // so this correction leaves that rule as it was.
+      expect(tax("kutchan", 8364, "2026-03-31")).toBe(167); // floor(8,364 x 2%)
+      expect(getArea("kutchan")!.rules.map((r) => r.baseRoundDownTo)).toEqual([undefined, 100]);
+    });
+  });
+
+  describe("Yamagata City from 2027-04-01: 千円未満切捨て", () => {
+    // 山形市宿泊税 特別徴収事務の手引き, 「５ 宿泊税の算出」:
+    // https://www.city.yamagata-yamagata.lg.jp/_res/projects/default_project/_page_/001/019/741/tebiki2.pdf
+    const date = "2027-04-01";
+
+    it("matches the city guide's per-person examples", () => {
+      expect(tax("yamagata", 9800, date)).toBe(270); // 9,000 x 3% (was 294)
+      expect(tax("yamagata", 12300, date)).toBe(360); // 12,000 x 3% (was 369)
+      // 連泊割引 a: 8,000 / 7,200 / 6,400 per night
+      expect([8000, 7200, 6400].map((r) => tax("yamagata", r, date))).toEqual([240, 210, 180]);
+      expect(tax("yamagata", 6666, date)).toBe(180); // 連泊割引 b: 20,000 / 3 nights -> 6,000 x 3%
+    });
+
+    it("matches the per-room and per-building examples", () => {
+      expect(tax("yamagata", 18500, date)).toBe(540); // 1室: 18,000 x 3%
+      expect(tax("yamagata", 52800, date)).toBe(1560); // 1棟: 52,000 x 3%
+    });
+
+    it("taxes nothing on a charge under 1,000 yen (「１人１泊千円未満は課税されません」)", () => {
+      expect(tax("yamagata", 565, date)).toBe(0);
+      expect(tax("yamagata", 999, date)).toBe(0);
+      expect(tax("yamagata", 1000, date)).toBe(30);
+    });
+
+    it("still taxes nothing before 2027-04-01", () => {
+      expect(tax("yamagata", 12300, "2027-03-31")).toBe(0);
+    });
+  });
+
+  it("records it in the changelog as seq 11, corrected, for the three areas", () => {
+    const [e] = getChangelogSince(10);
+    expect([e.seq, e.type, e.areaIds, e.effectiveFrom, e.dataVersion]).toEqual([
+      11,
+      "corrected",
+      ["tokyo", "kutchan", "yamagata"],
+      null,
+      "2026.12",
+    ]);
   });
 });

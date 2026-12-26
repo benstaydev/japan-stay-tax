@@ -186,6 +186,27 @@ from the base.
 So 宿泊料金 = 素泊まり料金 ＋ サービス料 − 消費税 − 食事代. A few municipalities word this
 slightly differently — confirm against the area's official source (linked per area).
 
+### Rounding of the tax base / 課税標準の端数処理
+
+Some percentage-rate areas round the charge **down** before applying the rate: to the
+nearest ¥100 in Tokyo (from April 2027), Kutchan (from April 2026) and Nozawaonsen, and
+to the nearest ¥1,000 in Yamagata City and the Okinawa areas. `calculateTax` does this
+for you (the rule's `baseRoundDownTo`), so pass the charge **unrounded**. An exemption
+threshold such as Tokyo's ¥13,000 is tested against the charge before it is rounded.
+
+定率制の一部のエリアでは、税率を乗じる前に宿泊料金の端数を**切り捨て**ます。東京都（2027年4月〜）・
+倶知安町（2026年4月〜）・野沢温泉村は100円未満、山形市と沖縄県内の各エリアは1,000円未満です。
+`calculateTax` が自動で処理します（各ルールの `baseRoundDownTo`）。端数処理**前**の宿泊料金を
+渡してください。東京都の13,000円のような免税点は、端数処理前の宿泊料金で判定します。
+
+```typescript
+calculateTax({ areaId: "tokyo", ratePerNight: 13050, date: "2027-04-01" });
+// → { total: 390 } (¥13,050 → ¥13,000 × 3%; ¥12,999 is exempt / 12,999円は免税)
+
+calculateTax({ areaId: "yamagata", ratePerNight: 12300, date: "2027-04-01" });
+// → { total: 360 } (¥12,300 → ¥12,000 × 3%)
+```
+
 ## API
 
 ### `calculateTax(options): TaxResult`
@@ -262,7 +283,7 @@ Currently covers **50+ municipalities (67 areas)** across Japan:
 
 | Area ID | Name / 名称 | Tax Type / 課税方式 |
 |---------|-------------|-------------------|
-| `tokyo` | Tokyo / 東京都 | Fixed tiers / 定額段階制 |
+| `tokyo` | Tokyo / 東京都 | Fixed tiers → 3% from Apr 2027 / 定額段階制→定率3%（2027年4月〜） |
 | `osaka` | Osaka / 大阪府 | Fixed tiers / 定額段階制 |
 | `kyoto` | Kyoto / 京都市 | Fixed 5 tiers / 定額5段階制 |
 | `kanazawa` | Kanazawa / 金沢市 | Fixed tiers / 定額段階制 |
@@ -353,9 +374,9 @@ All tax rates are sourced from official municipal government websites. Each `Tax
 
 全税率データは各自治体の公式サイトを出典としています。各 `TaxArea` の `source` フィールドに公式ページへのリンクがあります。詳細は [src/data.ts](./src/data.ts) をご覧ください。
 
-Data is current as of **December 2026** (DATA_VERSION 2026.12, 2026-12-02). Contributions to keep rates up-to-date are welcome.
+Data is current as of **December 2026** (DATA_VERSION 2026.12, 2026-12-26). Contributions to keep rates up-to-date are welcome.
 
-データは **2026年12月時点**（DATA_VERSION 2026.12、2026年12月2日）の情報です。最新情報への更新PRを歓迎します。
+データは **2026年12月時点**（DATA_VERSION 2026.12、2026年12月26日）の情報です。最新情報への更新PRを歓迎します。
 
 ## Contributing / コントリビューション
 

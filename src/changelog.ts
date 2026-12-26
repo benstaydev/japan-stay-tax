@@ -171,6 +171,23 @@ export const changelog: ChangelogEntry[] = [
       "https://www.vill.nozawaonsen.nagano.jp/www/contents/1753689793700/files/2-4shiryou3.pdf",
     ],
   },
+  {
+    seq: 11,
+    releasedAt: "2026-12-26",
+    dataVersion: "2026.12",
+    areaIds: ["tokyo", "kutchan", "yamagata"],
+    type: "corrected",
+    summary: {
+      en: "Tokyo, Kutchan and Yamagata City: tax-base rounding added; rates, thresholds and dates unchanged. Each rounds the charge down before applying its 3%, which the dataset had left out, so results were overstated (never understated). Tokyo from 2027-04-01: down to the nearest 100 yen (ordinance art. 4(3)); 32,550 yen -> 32,500 -> 975 yen, not 976. Kutchan from 2026-04-01: down to the nearest 100 yen (ordinance art. 6); 8,364 yen -> 8,300 -> 249 yen, not 250; the 2% rule before 2026-04-01 is not changed. Yamagata City from 2027-04-01: down to the nearest 1,000 yen (city guide); 12,300 yen -> 12,000 -> 360 yen, not 369, and a charge under 1,000 yen is 0. The overstatement was at most 2 yen per taxed unit per night in Tokyo and Kutchan and at most 29 yen in Yamagata City.",
+      ja: "東京都・倶知安町・山形市：課税標準の端数切捨てを追加（税率・免税点・施行日に変更なし）。いずれも宿泊料金の端数を切り捨ててから3％を乗じるが、データに反映されておらず、税額が過大に算出されていた（過少になることはない）。東京都（2027年4月1日〜）：100円未満切捨て（条例第4条第3項）、32,550円→32,500円→975円（従来は976円）。倶知安町（2026年4月1日〜）：100円未満切捨て（条例第6条）、8,364円→8,300円→249円（従来は250円）。2026年3月31日までの2％ルールは変更していない。山形市（2027年4月1日〜）：1,000円未満切捨て（市の手引き）、12,300円→12,000円→360円（従来は369円）、1,000円未満の宿泊料金は0円。過大額は東京都・倶知安町で課税単位1泊あたり最大2円、山形市で最大29円。",
+    },
+    effectiveFrom: null,
+    sources: [
+      "https://www.tax.metro.tokyo.lg.jp/documents/d/tax/tebiki_03",
+      "https://www.town.kutchan.hokkaido.jp/file/contents/3108/35438/R8.4jyourei.pdf",
+      "https://www.city.yamagata-yamagata.lg.jp/_res/projects/default_project/_page_/001/019/741/tebiki2.pdf",
+    ],
+  },
 ];
 
 /** Return entries with seq strictly greater than `sinceSeq`, ascending. */

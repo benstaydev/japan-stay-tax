@@ -1,7 +1,7 @@
 import type { TaxArea } from "./types.js";
 
 export const DATA_VERSION = "2026.12";
-export const LAST_UPDATED = "2026-12-02";
+export const LAST_UPDATED = "2026-12-26";
 
 export const taxAreas: TaxArea[] = [
   // ============================================================
@@ -33,11 +33,12 @@ export const taxAreas: TaxArea[] = [
         rate: 0.03,
         cap: null,
         threshold: 13000,
+        baseRoundDownTo: 100,
       },
     ],
     exemptions: ["school_trips"],
     notes:
-      "Revision consented by the Minister of Internal Affairs 2026-06-30, in effect from 2027-04-01: flat 3% of the nightly charge (no cap), exempt threshold raised to stays under 13,000 yen per person per night, and hostels (kan'i-shukusho) / minpaku added to the scope (their operators register as collection agents from 2026-07-01).",
+      "Revision consented by the Minister of Internal Affairs 2026-06-30, in effect from 2027-04-01: flat 3% of the nightly charge (no cap), exempt threshold raised to stays under 13,000 yen per person per night, and hostels (kan'i-shukusho) / minpaku added to the scope (their operators register as collection agents from 2026-07-01). From 2027-04-01 the tax base is the per-person nightly charge rounded down to the nearest 100 yen before the 3% is applied (ordinance art. 4(3), 百円未満切捨て). Tokyo's guide: 32,550 yen -> 32,500 x 3% = 975 yen; 16,275 -> 16,200 -> 486; 33,333 -> 33,300 -> 999.",
     source: "https://www.tax.metro.tokyo.lg.jp/kazei/leisure/shuk",
   },
 
@@ -164,11 +165,12 @@ export const taxAreas: TaxArea[] = [
         type: "percentage",
         rate: 0.03,
         cap: null,
+        baseRoundDownTo: 100,
       },
     ],
     exemptions: ["school_trips"],
     notes:
-      "Percentage-based tax. Increased from 2% to 3% on 2026-04-01 (confirmed in effect). Legally the Hokkaido prefectural tiers (100/200/500 yen) still apply inside Kutchan, but under the town–prefecture agreement the town tax is defined as 3% of the charge minus the prefectural amount: guests pay a flat 3% in total, operators collect and remit the whole 3% to the town, and the town passes the prefectural share on (北海道宿泊税相当額). This entry therefore models a single 3% rule attributed to the town; the breakdown does not split out the prefectural share. Unlike all other municipalities, Kutchan allows the tax base to be per person (1人当たり), per room (1部屋当たり), or per building (1棟当たり), matching how the facility prices its accommodation. Pass the applicable unit price as ratePerNight.",
+      "Percentage-based tax. Increased from 2% to 3% on 2026-04-01 (confirmed in effect). The tax base is rounded down to the nearest 100 yen before the 3% is applied (ordinance art. 6, 100円未満の端数は切り捨て; town guide: 8,364 yen -> 8,300 -> 249 yen). This entry applies that rounding to the 3% rule from 2026-04-01 only; the 2% rule before that date is modelled without it, because the current ordinance and guide do not state what applied then. Legally the Hokkaido prefectural tiers (100/200/500 yen) still apply inside Kutchan, but under the town–prefecture agreement the town tax is defined as 3% of the charge minus the prefectural amount: guests pay a flat 3% in total, operators collect and remit the whole 3% to the town, and the town passes the prefectural share on (北海道宿泊税相当額). This entry therefore models a single 3% rule attributed to the town; the breakdown does not split out the prefectural share. Unlike all other municipalities, Kutchan allows the tax base to be per person (1人当たり), per room (1部屋当たり), or per building (1棟当たり), matching how the facility prices its accommodation. Pass the applicable unit price as ratePerNight.",
     source:
       "https://www.town.kutchan.hokkaido.jp/town_administration/AccommodationTax/",
   },
@@ -1850,11 +1852,12 @@ export const taxAreas: TaxArea[] = [
         type: "percentage",
         rate: 0.03,
         cap: null,
+        baseRoundDownTo: 1000,
       },
     ],
     exemptions: ["school_trips"],
     notes:
-      "Yamagata Prefecture's first accommodation tax (MIC consent 2026-06-30): 3% of the charge with no exemption threshold, from 2027-04-01. The tax base is per person, per room, or per building depending on how the facility prices (1人・1部屋・1棟当たりの宿泊料金) — callers declare the basis, as in Kutchan.",
+      "Yamagata Prefecture's first accommodation tax (MIC consent 2026-06-30): 3% of the charge with no exemption threshold, from 2027-04-01. The tax base is per person, per room, or per building depending on how the facility prices (1人・1部屋・1棟当たりの宿泊料金) — callers declare the basis, as in Kutchan. The charge is rounded down to the nearest 1,000 yen before the 3% is applied (千円未満切捨て). City guide: 12,300 yen -> 12,000 x 3% = 360 yen; 9,800 -> 9,000 -> 270; one room at 18,500 -> 18,000 -> 540. A charge under 1,000 yen therefore comes out at 0 (「１人１泊千円未満は課税されません」).",
     source: "https://www.city.yamagata-yamagata.lg.jp/kurashi/zeikin/1018323/1018324.html",
   },
   {
