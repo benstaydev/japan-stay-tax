@@ -26,14 +26,17 @@ export interface TaxRule {
   cap?: number | null;
   /**
    * Exemption floor (免税点) in JPY for percentage-type taxes.
-   * Stays priced below this are exempt from this rule.
+   * Stays priced below this are exempt from this rule. It is compared with the
+   * charge as given, before `baseRoundDownTo` is applied (Tokyo from 2027-04-01:
+   * 12,999 yen is exempt; 13,050 yen is taxed on a base of 13,000 yen).
    * (Fixed-type rules encode this as a 0-amount tier instead.)
    */
   threshold?: number;
   /**
    * For percentage-type taxes: round the tax base down to the nearest
    * multiple of this value before applying the rate
-   * (e.g. 1000 for Okinawa's 1,000円未満切捨て).
+   * (e.g. 1000 for Okinawa's 1,000円未満切捨て, 100 for Tokyo's 百円未満切捨て).
+   * Absent means the charge is used as given.
    */
   baseRoundDownTo?: number;
   /**
