@@ -353,9 +353,9 @@ All tax rates are sourced from official municipal government websites. Each `Tax
 
 全税率データは各自治体の公式サイトを出典としています。各 `TaxArea` の `source` フィールドに公式ページへのリンクがあります。詳細は [src/data.ts](./src/data.ts) をご覧ください。
 
-Data is current as of **December 2026** (DATA_VERSION 2026.12, 2026-12-02). Contributions to keep rates up-to-date are welcome.
+Data is current as of **December 2026** (DATA_VERSION 2026.12, 2026-12-26). Contributions to keep rates up-to-date are welcome.
 
-データは **2026年12月時点**（DATA_VERSION 2026.12、2026年12月2日）の情報です。最新情報への更新PRを歓迎します。
+データは **2026年12月時点**（DATA_VERSION 2026.12、2026年12月26日）の情報です。最新情報への更新PRを歓迎します。
 
 ## Contributing / コントリビューション
 
